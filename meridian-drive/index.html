@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Meridian · Свободная поездка по Китано — MORAX</title>
+<meta name="description" content="За рулём BMW M8 по улицам Китано и долине Касуми. Включай нитро, меняй погоду и выбирай свой маршрут. Игра на Three.js прямо в браузере.">
+<meta name="theme-color" content="#08141d">
+<meta property="og:title" content="Meridian — Kitano Drive">
+<meta property="og:description" content="Drive a BMW M8 through Kitano. Explore seven locations in a free Three.js driving game by MORAX.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MORAX">
+<meta property="og:url" content="https://meridian-drive.basicdough1.chatgpt.site/">
+<meta property="og:image" content="https://meridian-drive.basicdough1.chatgpt.site/meridian.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="BMW M8 on the road in Kitano">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meridian — Kitano Drive">
+<meta name="twitter:description" content="Drive through the hills and city of Kitano. Play for free in your browser.">
+<meta name="twitter:image" content="https://meridian-drive.basicdough1.chatgpt.site/meridian.jpg">
+<link rel="icon" href="tools/Meridian.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="touch.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/package/build/three.module.js","three/addons/":"./vendor/package/examples/jsm/"}}
+</script>
+</head>
+<body style="margin:0;background:#111315;color:white">
+<canvas id="world" style="width:100vw;height:100vh;display:block"></canvas>
+<div id="app"><div class="load"><strong>MERIDIAN</strong><b></b><span id="stage">ЗАГРУЗКА ДОЛИНЫ</span></div></div>
+<section id="failure" hidden role="alert" style="position:fixed;inset:0;z-index:1000;background:#111315;padding:8vh 7vw;overflow:auto;user-select:text;font:17px/1.5 'Segoe UI',sans-serif">
+  <h2>Meridian · Не удалось запустить игру</h2>
+  <p>Откройте ссылку в Chrome или Safari с поддержкой WebGL 2 и аппаратного ускорения. Проверьте подключение к интернету и обновите страницу.</p>
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+</section>
+<script type="module">
+const host=null
+const qa=false
+const failure=document.getElementById('failure')
+const report=console.error.bind(console)
+function fail(error){
+  if(!failure.hidden)return
+  const detail=String(error?.stack||error?.message||error).slice(0,8192)
+  failure.querySelector('pre').textContent=detail
+  failure.hidden=false
+  report(error)
+  host?.postMessage('fatal:'+detail)
+}
+window.addEventListener('error',e=>fail(e.error||e.message+' '+e.filename+':'+e.lineno))
+window.addEventListener('unhandledrejection',e=>fail(e.reason))
+if(qa)console.error=(...args)=>fail('ERR '+args.join(' '))
+try{
+  const game=await import('./src/game.js')
+  await game.start(qa)
+  if(!qa&&failure.hidden)host?.postMessage('ready')
+}catch(error){fail(error)}
+</script>
+</body>
+</html>
