@@ -1,6 +1,6 @@
 # the-game3d
 
-Four browser 3D games, saved as static sites (each folder is self-contained):
+Five browser 3D games, saved as static sites (each folder is self-contained):
 
 | Folder | Game | Run |
 |---|---|---|
@@ -8,6 +8,7 @@ Four browser 3D games, saved as static sites (each folder is self-contained):
 | `meridian-drive/` | Meridian · Kitano Drive — BMW M8 free driving in Kitano, by MORAX | `python3 -m http.server 8766` |
 | `25d-earthtojake/` | 2.5D — WASD city explorer | `python3 -m http.server 8767` |
 | `storm-passage/` | Storm Passage — pilot boat in an Atlantic storm (WebXR), by heldeneye | `python3 -m http.server 8768` |
+| `apex-san-francisco/` | APEX — San Francisco 2086 (APX-07 Grand Prix race) | `python3 -m http.server 8770` |
 
 Each subfolder has its own README with file hashes and details.
 Built/saved with REA (`reverse-engineer-anything`):
