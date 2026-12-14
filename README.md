@@ -1,6 +1,6 @@
 # the-game3d
 
-Five browser 3D games, saved as static sites (each folder is self-contained; `aftershock-spawn` is a platform shell — see its README for backend dependencies):
+Four browser 3D games, saved as static sites (each folder is self-contained):
 
 | Folder | Game | Run |
 |---|---|---|
@@ -8,7 +8,6 @@ Five browser 3D games, saved as static sites (each folder is self-contained; `af
 | `meridian-drive/` | Meridian · Kitano Drive — BMW M8 free driving in Kitano, by MORAX | `python3 -m http.server 8766` |
 | `25d-earthtojake/` | 2.5D — WASD city explorer | `python3 -m http.server 8767` |
 | `storm-passage/` | Storm Passage — pilot boat in an Atlantic storm (WebXR), by heldeneye | `python3 -m http.server 8768` |
-| `aftershock-spawn/` | Aftershock — Spawn platform room page (Next.js shell; needs Spawn backend to enter) | `python3 -m http.server 8769` |
 
 Each subfolder has its own README with file hashes and details.
 Built/saved with REA (`reverse-engineer-anything`):
